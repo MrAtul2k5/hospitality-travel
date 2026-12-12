@@ -45,7 +45,7 @@ function AuthPage({ page, onAuthenticated }) {
           <span className="auth-welcome-mark" aria-hidden="true">✦</span>
           <p className="eyebrow">{isSignup ? 'YOUR NEXT CHAPTER STARTS HERE' : 'WELCOME BACK'}</p>
           <h2>{isSignup ? 'Create your account' : 'Sign in to Saffron & Sage'}</h2>
-          <p className="auth-intro">{isSignup ? 'Save the places, stays and stories you want to remember.' : 'Pick up where your India journey left off.'}</p>
+          <p className="auth-intro">{isSignup ? 'Save the places, care resources and stories you want to remember.' : 'Pick up where your India journey left off.'}</p>
           <form className="auth-form" onSubmit={submit}>
             {isSignup && (
               <label>

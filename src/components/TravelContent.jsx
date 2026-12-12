@@ -5,7 +5,6 @@ import {
   destinations as allDestinations,
   festivals,
   foodExperiences,
-  healthcareFacilities,
   otherCelebrations,
 } from '../data/travelData';
 import CurrencyConverter from './CurrencyConverter';
@@ -259,7 +258,7 @@ function DestinationDetail({ destination, onToggleFavorite, favorite }) {
           <p>{guide.localTip}</p>
           <div className="detail-fact"><span>Good first visit</span><strong>{destination.days}</strong></div>
           {destination.rating && <div className="detail-fact"><span>Traveller rating</span><strong>★ {destination.rating} / 5</strong></div>}
-          <a className="primary-page-link" href={createRouteHash('hospitality', 'properties')}>Find a place to stay <span aria-hidden="true">→</span></a>
+          <a className="primary-page-link" href={createRouteHash('travel', 'guide')}>Read the traveler guide <span aria-hidden="true">→</span></a>
         </aside>
       </div>
       <RelatedDestinations currentId={destination.id} />
@@ -424,42 +423,23 @@ function TransportPage() {
   );
 }
 
-function HealthDirectory({ search, detailId }) {
-  const [city, setCity] = useState('All cities');
-  const query = search.trim().toLowerCase();
-  const cities = [...new Set(healthcareFacilities.map((facility) => facility.city))].sort();
-  const facilities = healthcareFacilities.filter((facility) =>
-    (!detailId || facility.id === detailId) &&
-    (city === 'All cities' || facility.city === city) &&
-    `${facility.name} ${facility.city} ${facility.region} ${facility.type}`.toLowerCase().includes(query),
-  );
-
+function TravelWellbeing() {
+  const tips = [
+    ['Before departure', 'Check official, destination-specific health guidance and speak with a qualified clinician about personal travel-health questions.'],
+    ['Documents & cover', 'Review travel insurance terms, emergency contacts and any documents you may need while away from home.'],
+    ['Regular medicines', 'Plan ahead for medicines you already use. Check airline and destination rules with official sources and your care provider.'],
+    ['On the move', 'Keep important contact details accessible and let someone you trust know your itinerary for longer journeys.'],
+  ];
   return (
     <div className="page-enter">
-      <PageHeading eyebrow="VISITOR WELLBEING · HEALTHCARE" title="Hospitals & health support" description="A small starting directory of established hospitals in major visitor hubs. It is not a complete list, live availability service or medical advice." />
+      <PageHeading eyebrow="TRAVEL WELLBEING" title="Health while traveling" description="Practical preparation for a journey. This travel guide is separate from the healthcare provider directory and is not medical advice." />
       <section className="health-emergency-card">
-        <div><p className="eyebrow">URGENT HELP IN INDIA</p><h3>For an immediate emergency</h3><p>Call the national emergency number or ask your accommodation to contact local emergency services. Confirm the latest instructions and local availability.</p></div>
+        <div><p className="eyebrow">URGENT HELP IN INDIA</p><h3>For an immediate emergency</h3><p>Call India’s national emergency number or ask someone nearby to contact local emergency services. Follow instructions from emergency professionals.</p></div>
         <div className="health-emergency-actions"><a className="health-call-link" href="tel:112">Call 112</a><a href="https://112.gov.in/" target="_blank" rel="noreferrer">Official 112 India portal ↗</a></div>
       </section>
-      <div className="directory-filter-row">
-        <label><span>City</span><select aria-label="Filter hospitals by city" value={city} onChange={(event) => setCity(event.target.value)}><option>All cities</option>{cities.map((item) => <option key={item}>{item}</option>)}</select></label>
-        {detailId && <a className="filter-reset" href={createRouteHash('travel', 'health')}>Show all listed hospitals</a>}
-      </div>
-      <div className="directory-summary"><strong>{facilities.length}</strong><span>listed facilities</span><span className="directory-summary-divider" /><span>Verify current location, services and eligibility on the official site</span></div>
-      {facilities.length ? (
-        <div className="health-facility-grid">
-          {facilities.map((facility, index) => (
-            <article className="health-facility-card" key={facility.id} style={{ '--card-index': index }}>
-              <span className="health-facility-icon" aria-hidden="true">✚</span>
-              <p className="eyebrow">{facility.city} · {facility.region}</p>
-              <h3>{facility.name}</h3>
-              <p>{facility.type}</p>
-              <a href={facility.website} target="_blank" rel="noreferrer">Visit official website <span aria-hidden="true">↗</span></a>
-            </article>
-          ))}
-        </div>
-      ) : <div className="empty-search"><span aria-hidden="true">⌕</span><p>No listed hospitals match “{search || city}”.</p><span>Try another city or search term.</span><button type="button" onClick={() => setCity('All cities')}>Clear filter</button></div>}
-      <div className="travel-advisory"><span aria-hidden="true">ⓘ</span><p><strong>Directory note:</strong> These are example listings, not endorsements or a complete national directory. For urgent care, use local emergency services and verify the nearest suitable facility with official sources or your accommodation.</p></div>
+      <div className="guide-page-grid">{tips.map(([title, copy], index) => <article className="guide-page-card" key={title} style={{ '--card-index': index }}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+      <div className="travel-advisory"><span aria-hidden="true">ⓘ</span><p><strong>Provider directory:</strong> Hospital, doctor and medical-shop listings live in the separate healthcare workspace. The sample clinician and pharmacy profiles there are fictional; use official provider sources to verify care information.</p></div>
+      <a className="primary-page-link" href={createRouteHash('hospitality', 'hospitals')}>Open the healthcare workspace <span aria-hidden="true">→</span></a>
     </div>
   );
 }
@@ -521,7 +501,7 @@ function TravelContent({ page, detailId, destinations, search, favorites, onTogg
     case 'transport':
       return <TransportPage />;
     case 'health':
-      return <HealthDirectory search={search} detailId={detailId} />;
+      return <TravelWellbeing />;
     case 'currency':
       return <div className="page-enter currency-page"><PageHeading eyebrow="MONEY, MADE SIMPLE" title="Your India money guide" description="Convert between common visitor currencies and INR for trip planning. Exchange rates are indicative only, not live financial data." /><CurrencyConverter /></div>;
     case 'guide':

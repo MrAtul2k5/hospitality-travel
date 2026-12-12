@@ -2,7 +2,8 @@ import { beforeEach, expect, test } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
-import { destinations, festivals, foodExperiences, hotels } from './data/travelData';
+import { destinations, festivals, foodExperiences } from './data/travelData';
+import { careTopics, doctors, pharmacies, treatmentEstimates } from './data/healthcareData';
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
@@ -19,14 +20,15 @@ test('opens a focused travel landing page instead of rendering every module at o
   expect(screen.queryByRole('heading', { name: /getting around india/i })).toBeNull();
 });
 
-test('includes 100 additional entries across the travel and stay catalogues', () => {
-  const collections = [destinations, festivals, foodExperiences, hotels];
-  const originalCount = 37 + 30 + 15 + 12;
+test('includes 100 demo healthcare records across four separate catalogues', () => {
+  const collections = [doctors, pharmacies, treatmentEstimates, careTopics];
 
-  expect(collections.reduce((total, collection) => total + collection.length, 0) - originalCount).toBe(100);
+  expect(collections.reduce((total, collection) => total + collection.length, 0)).toBe(100);
   for (const collection of collections) {
     expect(new Set(collection.map((item) => item.id)).size).toBe(collection.length);
   }
+  expect(doctors.every((doctor) => doctor.isSample)).toBe(true);
+  expect(pharmacies.every((pharmacy) => pharmacy.isSample)).toBe(true);
 });
 
 test('updates the India map and direct distance when a destination changes', async () => {
@@ -83,58 +85,47 @@ test('shows festival images and opens a dedicated festival detail page', async (
   expect(screen.queryByRole('heading', { name: /a year of festivals & culture/i })).toBeNull();
 });
 
-test('switches between travel and hospitality workspaces', async () => {
+test('switches between separate travel and healthcare workspaces', async () => {
   const user = userEvent.setup();
   render(<App />);
 
-  await user.click(screen.getByRole('button', { name: /switch to hospitality/i }));
-  expect(await screen.findByRole('heading', { name: /stay somewhere with a story/i })).toBeDefined();
+  await user.click(screen.getByRole('button', { name: /switch to healthcare/i }));
+  expect(await screen.findByRole('heading', { level: 2, name: /healthcare, made easier/i })).toBeDefined();
+  expect(screen.getByRole('navigation', { name: 'Healthcare navigation' })).toBeDefined();
   expect(screen.queryByRole('heading', { name: /which way will india take you/i })).toBeNull();
 
   await user.click(screen.getByRole('button', { name: /switch to travel/i }));
   expect(await screen.findByRole('heading', { name: /which way will india take you/i })).toBeDefined();
-  expect(screen.queryByRole('heading', { name: /stay somewhere with a story/i })).toBeNull();
+  expect(screen.queryByRole('heading', { name: /healthcare, made easier/i })).toBeNull();
 });
 
-test('filters properties and saves a stay enquiry from its detail page', async () => {
+test('filters hospital examples by city without presenting a best-hospital ranking', async () => {
   const user = userEvent.setup();
   render(<App />);
 
-  await user.click(screen.getByRole('button', { name: /switch to hospitality/i }));
-  const hospitalityNavigation = await screen.findByRole('navigation', { name: 'Hospitality navigation' });
-  await user.click(within(hospitalityNavigation).getByRole('link', { name: /find a stay/i }));
-  expect(await screen.findByRole('heading', { name: /find your place in india/i })).toBeDefined();
-  await user.selectOptions(await screen.findByRole('combobox', { name: /filter by destination/i }), 'Goa');
-  expect(await screen.findByRole('heading', { name: 'Ahilya by the Sea' })).toBeDefined();
-  expect(screen.queryByRole('heading', { name: 'The Johri' })).toBeNull();
-
-  await user.click(screen.getByRole('link', { name: /view ahilya by the sea property details/i }));
-  await user.click(await screen.findByRole('button', { name: /ask about availability/i }));
-  await user.type(screen.getByLabelText(/your name/i), 'Jamie Visitor');
-  await user.type(screen.getByLabelText(/email address/i), 'jamie@example.com');
-  await user.click(screen.getByRole('button', { name: /save stay request/i }));
-
-  expect(await screen.findByRole('heading', { name: /your hospitality requests/i })).toBeDefined();
-  expect(screen.getByRole('heading', { name: 'Ahilya by the Sea' })).toBeDefined();
-  expect(screen.getByText(/stay enquiry.*request saved/i)).toBeDefined();
-  expect(window.location.hash).toBe('#/hospitality/requests');
+  await user.click(screen.getByRole('button', { name: /switch to healthcare/i }));
+  await user.click(within(screen.getByRole('navigation', { name: 'Healthcare navigation' })).getByRole('link', { name: 'Hospitals' }));
+  await user.selectOptions(await screen.findByRole('combobox', { name: 'Filter hospitals by city' }), 'Mumbai');
+  expect(await screen.findByRole('heading', { name: 'Tata Memorial Hospital' })).toBeDefined();
+  expect(screen.queryByRole('heading', { name: /All India Institute of Medical Sciences/i })).toBeNull();
+  expect(screen.getByText(/not ranked or endorsed/i)).toBeDefined();
 });
 
-test('saves guest-service requests from their own page', async () => {
+test('saves a local appointment preference without claiming a booking', async () => {
   const user = userEvent.setup();
   render(<App />);
 
-  await user.click(screen.getByRole('button', { name: /switch to hospitality/i }));
-  const hospitalityNavigation = await screen.findByRole('navigation', { name: 'Hospitality navigation' });
-  await user.click(within(hospitalityNavigation).getByRole('link', { name: /guest services/i }));
-  await screen.findByRole('heading', { name: /guest services, thoughtfully arranged/i });
-  await user.selectOptions(screen.getByRole('combobox', { name: /service to request/i }), 'Airport transfers');
-  await user.click(screen.getByRole('button', { name: /save service request/i }));
+  await user.click(screen.getByRole('button', { name: /switch to healthcare/i }));
+  await user.click(within(screen.getByRole('navigation', { name: 'Healthcare navigation' })).getByRole('link', { name: 'Appointments' }));
+  await user.selectOptions(await screen.findByRole('combobox', { name: 'Specialty' }), 'Cardiology');
+  await user.type(screen.getByLabelText('Preferred date'), '2026-09-10');
+  await user.selectOptions(screen.getByRole('combobox', { name: /time preference/i }), 'Morning');
+  await user.click(screen.getByRole('button', { name: /save demo request/i }));
 
-  expect(screen.getByText(/airport transfers request saved/i)).toBeDefined();
-  await user.click(screen.getByRole('link', { name: /your requests/i }));
-  expect(await screen.findByRole('heading', { name: /your hospitality requests/i })).toBeDefined();
-  expect(screen.getByRole('heading', { name: 'Airport transfers' })).toBeDefined();
+  expect(await screen.findByText(/no appointment was booked/i)).toBeDefined();
+  expect(screen.getByText('Cardiology', { selector: 'strong' })).toBeDefined();
+  expect(screen.getByText(/Not booked/)).toBeDefined();
+  expect(screen.getByText(/does not contact a hospital/i)).toBeDefined();
 });
 
 test('converts an entered amount on the dedicated currency page', async () => {
@@ -150,7 +141,7 @@ test('converts an entered amount on the dedicated currency page', async () => {
   expect(screen.getByLabelText(/converted amount/i).textContent).toMatch(/46\.30/);
 });
 
-test('searches across travel and hospitality and opens matching detail pages', async () => {
+test('searches across travel and healthcare and opens matching directory entries', async () => {
   const user = userEvent.setup();
   render(<App />);
   const search = screen.getByRole('combobox', { name: 'Search India' });
@@ -160,12 +151,12 @@ test('searches across travel and hospitality and opens matching detail pages', a
   expect(await screen.findByRole('heading', { name: 'Holi', level: 2 })).toBeDefined();
   expect(window.location.hash).toBe('#/travel/festival/holi');
 
-  await user.click(screen.getByRole('button', { name: /switch to hospitality/i }));
-  await user.selectOptions(screen.getByRole('combobox', { name: 'Search category' }), 'stays');
-  await user.type(screen.getByRole('combobox', { name: 'Search India' }), 'Johri');
-  await user.click(await screen.findByRole('option', { name: /The Johri/ }));
-  expect(await screen.findByRole('heading', { name: 'The Johri' })).toBeDefined();
-  expect(window.location.hash).toBe('#/hospitality/property/haveli');
+  await user.click(screen.getByRole('button', { name: /switch to healthcare/i }));
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Search category' }), 'hospitals');
+  await user.type(screen.getByRole('combobox', { name: 'Search India' }), 'Tata Memorial');
+  await user.click(await screen.findByRole('option', { name: /Tata Memorial Hospital/ }));
+  expect(await screen.findByRole('heading', { name: 'Tata Memorial Hospital' })).toBeDefined();
+  expect(window.location.hash).toBe('#/hospitality/hospitals/tata-memorial-mumbai');
 });
 
 test('supports the account preview and password confirmation on sign up', async () => {
@@ -237,14 +228,31 @@ test('filters regional food and shows specialties in experience details', async 
   expect(screen.getByText('Dosa')).toBeDefined();
 });
 
-test('provides an emergency-care page with city-filtered hospital examples', async () => {
+test('keeps travel wellbeing separate from the healthcare provider directory', async () => {
   const user = userEvent.setup();
   render(<App />);
 
-  await user.click(screen.getByRole('link', { name: 'Health & hospitals' }));
-  expect(await screen.findByRole('heading', { name: 'Hospitals & health support' })).toBeDefined();
+  await user.click(screen.getByRole('link', { name: 'Travel wellbeing' }));
+  expect(await screen.findByRole('heading', { name: 'Health while traveling' })).toBeDefined();
   expect(screen.getByRole('link', { name: 'Call 112' })).toBeDefined();
-  await user.selectOptions(screen.getByRole('combobox', { name: 'Filter hospitals by city' }), 'Mumbai');
-  expect(await screen.findByRole('heading', { name: 'Tata Memorial Hospital' })).toBeDefined();
-  expect(screen.queryByRole('heading', { name: 'All India Institute of Medical Sciences (AIIMS)' })).toBeNull();
+  expect(screen.queryByRole('combobox', { name: 'Filter hospitals by city' })).toBeNull();
+  expect(screen.queryByRole('heading', { name: 'Tata Memorial Hospital' })).toBeNull();
+  await user.click(screen.getByRole('link', { name: /open the healthcare workspace/i }));
+  expect(await screen.findByRole('heading', { name: 'Hospitals' })).toBeDefined();
+});
+
+test('labels cost ranges as illustrative and avoids diagnosing care topics', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(screen.getByRole('button', { name: /switch to healthcare/i }));
+  await user.click(within(screen.getByRole('navigation', { name: 'Healthcare navigation' })).getByRole('link', { name: 'Cost & duration' }));
+  expect(await screen.findByRole('heading', { level: 2, name: 'Treatment costs & visit times' })).toBeDefined();
+  expect(screen.getByText(/not current quotations/i)).toBeDefined();
+  expect(screen.getByText('₹4,000–₹15,000')).toBeDefined();
+
+  await user.click(within(screen.getByRole('navigation', { name: 'Healthcare navigation' })).getByRole('link', { name: 'Conditions & care topics' }));
+  expect(await screen.findByRole('heading', { level: 2, name: 'Conditions & care topics' })).toBeDefined();
+  expect(screen.getByText(/cannot assess symptoms, provide a diagnosis/i)).toBeDefined();
+  expect(screen.getByText(/Only a qualified clinician can assess and diagnose/i)).toBeDefined();
 });
