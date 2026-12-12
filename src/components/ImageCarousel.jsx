@@ -40,6 +40,11 @@ function ImageCarousel({ slides, label }) {
         <a className="hero-button" href={activeSlide.href}>{activeSlide.action || 'Explore this story'} <span aria-hidden="true">↗</span></a>
       </div>
       <span className="carousel-location">{activeSlide.location}</span>
+      {activeSlide.imageCredit && (
+        <a className="carousel-photo-credit" href={activeSlide.imageCreditUrl} target="_blank" rel="noreferrer">
+          Photo: {activeSlide.imageCredit}
+        </a>
+      )}
       <div className="carousel-controls">
         <button type="button" className="carousel-arrow" aria-label="Previous image" onClick={() => move(-1)}>‹</button>
         <div className="carousel-dots" aria-label="Choose a featured image">

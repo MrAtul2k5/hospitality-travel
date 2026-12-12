@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import './App.css';
 import AuthPage from './components/AuthPage';
 import HospitalityContent from './components/HospitalityContent';
+import IndiaDistanceTracker from './components/IndiaDistanceTracker';
 import ImageCarousel from './components/ImageCarousel';
 import Sidebar from './components/Sidebar';
 import TravelContent from './components/TravelContent';
@@ -118,6 +119,8 @@ function App() {
       title: item.name,
       subtitle: `${item.region} · ${item.description}`,
       image: item.image,
+      imageCredit: item.imageCredit,
+      imageCreditUrl: item.imageCreditUrl,
       mode: 'travel',
       page: 'destination',
       id: item.id,
@@ -309,6 +312,17 @@ function App() {
                             <span className="search-result-arrow" aria-hidden="true">↗</span>
                           </button>
                         ))}
+                        {searchResults.filter((item) => item.imageCredit).map((item) => (
+                          <a
+                            className="search-photo-credit"
+                            href={item.imageCreditUrl}
+                            key={`credit-${item.category}-${item.id}`}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Photo: {item.imageCredit}
+                          </a>
+                        ))}
                       </>
                     ) : <p className="search-no-results">No matches found. Try a different phrase or category.</p> : (
                       <div className="search-empty-panel"><strong>Explore across India</strong><span>Search destinations, sacred sites, festivals, regional food, curated stays and example hospitals.</span><div>{['Jaipur', 'Holi', 'Kedarnath', 'Biryani', 'AIIMS'].map((term) => <button type="button" key={term} onClick={() => setSearch(term)}>{term}</button>)}</div></div>
@@ -365,26 +379,7 @@ function App() {
             <aside className="trip-rail" aria-label={isTravel ? 'Travel planning tools' : 'Hospitality overview'}>
               {isTravel ? (
                 <>
-                  <section className="trip-card">
-                    <div className="rail-heading">
-                      <div><p className="eyebrow">YOUR INDIA ITINERARY</p><h2>India, in the making</h2></div>
-                      <span className="trip-sparkle" aria-hidden="true">✳</span>
-                    </div>
-                    <div className="trip-map" role="img" aria-label="Illustrated map of India">
-                      <span className="map-route map-route-one" />
-                      <span className="map-route map-route-two" />
-                      <span className="map-pin pin-jaipur">Jaipur</span>
-                      <span className="map-pin pin-delhi">Delhi</span>
-                      <span className="map-pin pin-agra">Agra</span>
-                      <span className="map-pin pin-goa">Goa</span>
-                      <span className="map-shape" aria-hidden="true">INDIA</span>
-                    </div>
-                    <div className="trip-progress">
-                      <div className="trip-progress-copy"><span>Your saved places</span><strong>{favorites.length} saved</strong></div>
-                      <div className="progress-track"><span style={{ width: `${Math.min(favorites.length * 12, 100)}%` }} /></div>
-                    </div>
-                    <a className="rail-link" href={createRouteHash('travel', 'destinations')}>Explore destinations <span aria-hidden="true">↗</span></a>
-                  </section>
+                  <IndiaDistanceTracker />
                   <section className="local-note">
                     <div className="note-icon" aria-hidden="true">☼</div>
                     <div>

@@ -206,26 +206,25 @@ button { color: inherit; }
 .page-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 17px; color: #8f9aaa; font-size: 8px; }
 
 .trip-rail { display: grid; align-content: start; gap: 14px; }
-.trip-card, .currency-card { padding: 15px; border: 1px solid #e6e8ec; border-radius: 8px; background: #fff; }
+.currency-card, .distance-tracker-card { padding: 15px; border: 1px solid #e6e8ec; border-radius: 8px; background: #fff; }
 .rail-heading, .currency-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .rail-heading .eyebrow, .currency-heading .eyebrow { margin-bottom: 5px; font-size: 8px; }
 .rail-heading h2, .currency-heading h2 { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 500; }
 .trip-sparkle { color: #bf9d59; font-size: 17px; }
-.trip-map { position: relative; height: 156px; margin-top: 13px; overflow: hidden; border: 1px solid #dfe3e9; border-radius: 5px; background-color: #ebeef3; background-image: linear-gradient(31deg, transparent 48%, #dbe0e7 49%, #dbe0e7 50%, transparent 51%), linear-gradient(120deg, transparent 49%, #dfe3e8 49.5%, #dfe3e8 50.5%, transparent 51%); }
-.map-shape { position: absolute; top: 50%; left: 51%; display: grid; width: 101px; height: 110px; place-items: center; border: 1px solid #c9d0db; border-radius: 44% 34% 50% 40%; background: #dfe4ec; color: #9ea8b6; font-size: 8px; font-weight: 700; letter-spacing: 3px; transform: translate(-50%, -50%) rotate(9deg); }
-.map-route { position: absolute; z-index: 2; top: 66px; left: 93px; width: 95px; height: 44px; border-top: 1px dashed #b99958; border-radius: 50%; transform: rotate(-27deg); }
-.map-route-two { top: 84px; left: 119px; width: 62px; height: 47px; transform: rotate(32deg); }
-.map-pin { position: absolute; z-index: 3; color: #525c6c; font-size: 7px; font-weight: 700; }
-.map-pin::before { display: inline-block; width: 5px; height: 5px; margin-right: 3px; border: 1.5px solid #fff; border-radius: 50%; background: #b89754; content: ''; box-shadow: 0 0 0 1px #b89754; }
-.pin-jaipur { top: 58px; left: 103px; }
-.pin-delhi { top: 35px; left: 142px; }
-.pin-agra { top: 80px; left: 156px; }
-.pin-goa { top: 124px; left: 91px; }
-.trip-progress { margin: 14px 0 13px; }
-.trip-progress-copy { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; color: #728095; font-size: 8px; }
-.trip-progress-copy strong { color: #434c59; font-size: 8px; }
-.progress-track { height: 4px; overflow: hidden; border-radius: 99px; background: #e9ecf0; }
-.progress-track > span { display: block; height: 100%; border-radius: inherit; background: #6c788b; transition: width .3s ease; }
+.india-distance-map { display: block; width: 100%; max-height: 255px; margin: 7px auto 4px; border-radius: 6px; background: #edf3f4; }
+.india-map-land { fill: #e7e2d4; stroke: #c8c0ad; stroke-linejoin: round; stroke-width: 2; }
+.india-map-label { fill: #c5bda9; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-anchor: middle; }
+.india-map-route { fill: none; stroke: #bb9550; stroke-dasharray: 4 3; stroke-linecap: round; stroke-width: 2; }
+.india-map-city circle { fill: #7d8794; stroke: #fff; stroke-width: 1.5; }
+.india-map-city text { fill: #596575; font-size: 7px; font-weight: 600; }
+.india-map-city.is-selected circle { fill: #ad8541; stroke-width: 2; }
+.india-map-city.is-selected text { fill: #343d49; font-weight: 700; }
+.distance-city-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 5px; }
+.distance-city-selects label { display: grid; gap: 4px; color: #788396; font-size: 8px; font-weight: 700; }
+.distance-city-selects select { width: 100%; min-width: 0; height: 31px; padding: 0 7px; border: 1px solid #e0e4e9; border-radius: 4px; background: #fff; color: #414b5a; font: inherit; font-size: 9px; }
+.distance-result { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 9px 10px; border-radius: 4px; background: #f5f2eb; color: #687486; font-size: 9px; }
+.distance-result strong { color: #353d48; font-family: var(--serif); font-size: 18px; font-weight: 600; white-space: nowrap; }
+.distance-note { margin: 7px 0 11px; color: #8993a1; font-size: 8px; line-height: 1.45; }
 .saved-stays { display: grid; gap: 7px; margin: 0 0 12px; padding: 0; list-style: none; }
 .saved-stays li { display: flex; align-items: center; gap: 7px; color: #596475; font-size: 9px; }
 .saved-stays li span { color: #7e8b9e; }
@@ -267,7 +266,7 @@ button { color: inherit; }
   .dashboard-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 17px; padding-right: 3%; padding-left: 3%; }
   .topbar { padding-right: 3%; padding-left: 3%; }
   .destination-image-link { height: 112px; }
-  .trip-card, .currency-card { padding: 12px; }
+  .currency-card, .distance-tracker-card { padding: 12px; }
 }
 
 @media (max-width: 960px) {
@@ -284,7 +283,7 @@ button { color: inherit; }
   .trip-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .local-note { grid-column: 1 / -1; }
   .hero { min-height: 330px; }
-  .trip-map { height: 150px; }
+  .india-distance-map { max-height: 230px; }
 }
 
 @media (max-width: 640px) {
@@ -340,7 +339,7 @@ button { color: inherit; }
   .guide-tips p strong { font-size: 10px; }
   .page-footer { flex-direction: column; gap: 5px; }
   .trip-rail { grid-template-columns: 1fr; }
-  .trip-card { order: 0; }
+  .distance-tracker-card { order: 0; }
   .currency-card { order: 1; }
   .local-note { order: 2; grid-column: auto; }
 }
@@ -593,6 +592,12 @@ html { scroll-padding-top: 105px; }
 .card-more-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; color: #465265; font-size: 8px; font-weight: 700; }
 .card-more-link:hover { color: #a3854a; }
 .destination-info > p { white-space: normal; }
+.image-attribution, .search-photo-credit { display: block; padding: 4px 9px 0; color: #788396; font-size: 8px; line-height: 1.4; text-decoration: underline; text-underline-offset: 2px; }
+.image-attribution:hover, .search-photo-credit:hover { color: #a3854a; }
+.search-photo-credit { padding: 6px 12px 9px; }
+.destination-photo-credit, .carousel-photo-credit { position: absolute; z-index: 3; padding: 4px 6px; border-radius: 3px; background: #101820a6; color: #fff; font-size: 8px; text-decoration: underline; text-underline-offset: 2px; }
+.destination-photo-credit { right: 12px; bottom: 10px; }
+.carousel-photo-credit { bottom: 7px; left: 23px; }
 .overview-block { margin: 29px 0; }
 .overview-block-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 13px; margin-bottom: 14px; }
 .overview-block-heading .eyebrow { margin-bottom: 5px; font-size: 8px; }

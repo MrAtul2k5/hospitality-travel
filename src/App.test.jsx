@@ -11,8 +11,23 @@ test('opens a focused travel landing page instead of rendering every module at o
   render(<App />);
   expect(screen.getByRole('heading', { name: /a thousand stories/i })).toBeDefined();
   expect(screen.getByRole('heading', { name: /which way will india take you/i })).toBeDefined();
+  expect(screen.getByRole('heading', { name: 'India’s map' })).toBeDefined();
+  expect(screen.getByRole('combobox', { name: 'Starting city' }).value).toBe('delhi');
+  expect(screen.getByRole('combobox', { name: 'Destination city' }).value).toBe('varanasi');
   expect(screen.queryByRole('heading', { name: /a year of hindu festivals/i })).toBeNull();
   expect(screen.queryByRole('heading', { name: /getting around india/i })).toBeNull();
+});
+
+test('updates the India map and direct distance when a destination changes', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  const destinationSelect = screen.getByRole('combobox', { name: 'Destination city' });
+  await user.selectOptions(destinationSelect, 'goa');
+
+  expect(screen.getByRole('img', { name: 'Map of India showing the route from Delhi to Goa' })).toBeDefined();
+  expect(screen.getByText('1,514 km')).toBeDefined();
+  expect(screen.getByText(/actual road and rail routes vary/i)).toBeDefined();
 });
 
 test('opens destination pages with more detail and browser-addressable routes', async () => {
@@ -27,6 +42,20 @@ test('opens destination pages with more detail and browser-addressable routes', 
   expect(await screen.findByText('Amber Fort and the old city')).toBeDefined();
   expect(screen.getByRole('heading', { name: 'Jaipur' })).toBeDefined();
   expect(screen.queryByRole('heading', { name: /find your kind of india/i })).toBeNull();
+});
+
+test('shows a credited Ganga Aarti photo for Varanasi', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  await user.click(screen.getByRole('link', { name: 'View Varanasi travel guide' }));
+
+  expect(
+    (await screen.findByRole('img', { name: 'Evening Ganga Aarti ceremony on the ghats of Varanasi' })).getAttribute('src'),
+  ).toBe('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Ganga_Aarti_at_Varanasi_in_the_evening.jpg/960px-Ganga_Aarti_at_Varanasi_in_the_evening.jpg');
+  expect(screen.getByRole('link', { name: /photo: vimalinarc · cc by-sa 4.0/i }).getAttribute('href')).toBe(
+    'https://commons.wikimedia.org/wiki/File:Ganga_Aarti_at_Varanasi_in_the_evening.jpg',
+  );
 });
 
 test('shows festival images and opens a dedicated festival detail page', async () => {

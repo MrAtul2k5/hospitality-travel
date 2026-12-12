@@ -26,10 +26,11 @@ function TravelOverview({ destinations, onNotice }) {
   const featuredFestival = festivals.find((festival) => festival.id === 'holi');
   const featuredFood = foodExperiences[0];
   const sacredPlaces = destinations.filter((destination) => destination.isSacred);
+  const featuredSacredPlace = destinations.find((destination) => destination.id === 'varanasi');
   const slides = [
     { eyebrow: 'A JOURNEY LIKE NO OTHER', title: 'A thousand stories. One unforgettable India.', description: 'Find your own way into the heart of it all, from palace cities to quiet backwaters.', image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=90', alt: 'The Taj Mahal reflected in the still water of its gardens', location: 'TAJ MAHAL · AGRA', action: 'Explore Agra', href: createRouteHash('travel', 'destination', 'agra') },
     { eyebrow: '30+ TRADITIONS', title: 'Follow the festival calendar.', description: 'Colour, harvest, devotion and local life, told through the celebrations of India.', image: featuredFestival?.image, alt: featuredFestival?.imageAlt, location: 'HOLI · ACROSS INDIA', action: 'Discover festivals', href: createRouteHash('travel', 'festival', 'holi') },
-    { eyebrow: `${sacredPlaces.length} SACRED PLACES IN THIS GUIDE`, title: 'Follow India’s sacred routes.', description: 'Explore pilgrimage cities, temple towns and Himalayan shrines with useful regional context.', image: destinations.find((destination) => destination.id === 'varanasi')?.image, alt: 'Riverside architecture in Varanasi', location: 'VARANASI · UTTAR PRADESH', action: 'Explore sacred sites', href: createRouteHash('travel', 'sacred-sites') },
+    { eyebrow: `${sacredPlaces.length} SACRED PLACES IN THIS GUIDE`, title: 'Follow India’s sacred routes.', description: 'Explore pilgrimage cities, temple towns and Himalayan shrines with useful regional context.', image: featuredSacredPlace?.image, alt: featuredSacredPlace?.imageAlt, imageCredit: featuredSacredPlace?.imageCredit, imageCreditUrl: featuredSacredPlace?.imageCreditUrl, location: 'VARANASI · UTTAR PRADESH', action: 'Explore sacred sites', href: createRouteHash('travel', 'sacred-sites') },
     { eyebrow: `${destinations.length} PLACES TO BEGIN`, title: 'Find your kind of India.', description: 'From Himalayan passes and heritage cities to palm-lined backwaters.', image: destinations.find((destination) => destination.id === 'kerala')?.image, alt: 'Lush green backwaters and palms in Kerala', location: 'KERALA · SOUTH INDIA', action: 'Explore Kerala', href: createRouteHash('travel', 'destination', 'kerala') },
     { eyebrow: 'TASTE THE REGION', title: 'Meet India at the table.', description: 'Small-group walks, home kitchens and market stories made for curious travellers.', image: featuredFood?.image, alt: 'A regional Indian meal served at a local table', location: 'JAIPUR · RAJASTHAN', action: 'Explore food stories', href: createRouteHash('travel', 'experience', featuredFood?.id) },
   ];
@@ -111,11 +112,16 @@ function DestinationCard({ destination, index = 0, favorite, onToggleFavorite })
   return (
     <article className="destination-card detailable-card" style={{ '--card-index': index }}>
       <a className="destination-image-link" href={createRouteHash('travel', 'destination', destination.id)} aria-label={`View ${destination.name} travel guide`}>
-        <img src={destination.image} alt={`${destination.name}, ${destination.region}`} loading="lazy" />
+        <img src={destination.image} alt={destination.imageAlt || `${destination.name}, ${destination.region}`} loading="lazy" />
         <span className={`destination-tag ${destination.accent}`}>{destination.category}</span>
         {destination.rating && <span className="destination-rating"><span aria-hidden="true">★</span> {destination.rating}</span>}
         <span className="image-hover-caption">{destination.description} · View travel guide</span>
       </a>
+      {destination.imageCredit && (
+        <a className="image-attribution" href={destination.imageCreditUrl} target="_blank" rel="noreferrer">
+          Photo: {destination.imageCredit}
+        </a>
+      )}
       {onToggleFavorite && (
         <button
           className={`favorite-button${favorite ? ' is-favorite' : ''}`}
@@ -219,8 +225,13 @@ function DestinationDetail({ destination, onToggleFavorite, favorite }) {
     <div className="page-enter">
       <PageHeading eyebrow={`${destination.category} · ${destination.region.toUpperCase()}`} title={destination.name} description={destination.description} backHref={createRouteHash('travel', 'destinations')} backLabel="All destinations" />
       <section className="destination-detail-hero">
-        <img src={destination.image} alt={`${destination.name}, ${destination.region}`} />
+        <img src={destination.image} alt={destination.imageAlt || `${destination.name}, ${destination.region}`} />
         <div className="destination-detail-overlay"><span>{destination.region}</span><strong>{destination.days} is a lovely start</strong></div>
+        {destination.imageCredit && (
+          <a className="destination-photo-credit" href={destination.imageCreditUrl} target="_blank" rel="noreferrer">
+            Photo: {destination.imageCredit}
+          </a>
+        )}
         <button
           type="button"
           className={`detail-save-button${favorite ? ' is-favorite' : ''}`}
