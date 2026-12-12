@@ -2,6 +2,7 @@ import { beforeEach, expect, test } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { destinations, festivals, foodExperiences, hotels } from './data/travelData';
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
@@ -16,6 +17,16 @@ test('opens a focused travel landing page instead of rendering every module at o
   expect(screen.getByRole('combobox', { name: 'Destination city' }).value).toBe('varanasi');
   expect(screen.queryByRole('heading', { name: /a year of hindu festivals/i })).toBeNull();
   expect(screen.queryByRole('heading', { name: /getting around india/i })).toBeNull();
+});
+
+test('includes 100 additional entries across the travel and stay catalogues', () => {
+  const collections = [destinations, festivals, foodExperiences, hotels];
+  const originalCount = 37 + 30 + 15 + 12;
+
+  expect(collections.reduce((total, collection) => total + collection.length, 0) - originalCount).toBe(100);
+  for (const collection of collections) {
+    expect(new Set(collection.map((item) => item.id)).size).toBe(collection.length);
+  }
 });
 
 test('updates the India map and direct distance when a destination changes', async () => {
@@ -63,13 +74,13 @@ test('shows festival images and opens a dedicated festival detail page', async (
   render(<App />);
 
   await user.click(screen.getByRole('link', { name: /festivals & culture/i }));
-  expect(await screen.findByRole('heading', { name: /a year of hindu festivals/i })).toBeDefined();
-  expect(screen.getByRole('img', { name: /holi celebration/i })).toBeDefined();
+  expect(await screen.findByRole('heading', { name: /a year of festivals & culture/i })).toBeDefined();
+  expect(screen.getByRole('img', { name: 'Holi celebration and cultural traditions in Across India' })).toBeDefined();
 
   await user.click(screen.getByRole('link', { name: /read about holi/i }));
   expect(await screen.findByText(/dates, public events and visitor access can change/i)).toBeDefined();
   expect(screen.getByRole('heading', { name: 'Holi', level: 2 })).toBeDefined();
-  expect(screen.queryByRole('heading', { name: /a year of hindu festivals/i })).toBeNull();
+  expect(screen.queryByRole('heading', { name: /a year of festivals & culture/i })).toBeNull();
 });
 
 test('switches between travel and hospitality workspaces', async () => {

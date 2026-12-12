@@ -22,7 +22,7 @@ function PageHeading({ eyebrow, title, description, backHref, backLabel }) {
 
 function PropertyCard({ hotel, index = 0 }) {
   return (
-    <article className="property-card" style={{ '--card-index': index }}>
+    <article className="property-card" style={{ '--card-index': Math.min(index, 10) }}>
       <a className="property-image" href={createRouteHash('hospitality', 'property', hotel.id)} aria-label={`View ${hotel.name} property details`}>
         <img src={hotel.image} alt={`${hotel.name}, ${hotel.city}`} loading="lazy" />
         <span className="property-type">{hotel.type}</span>

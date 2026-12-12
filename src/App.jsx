@@ -46,6 +46,7 @@ function App() {
   const [serviceRequests, setServiceRequests] = useState([]);
   const [notice, setNotice] = useState('');
   const noticeTimeout = useRef(null);
+  const searchBlurTimeout = useRef(null);
   const searchInput = useRef(null);
 
   useEffect(() => {
@@ -59,7 +60,10 @@ function App() {
     document.body.scrollTop = 0;
   }, [route.mode, route.page, route.detailId]);
 
-  useEffect(() => () => window.clearTimeout(noticeTimeout.current), []);
+  useEffect(() => () => {
+    window.clearTimeout(noticeTimeout.current);
+    window.clearTimeout(searchBlurTimeout.current);
+  }, []);
 
   useEffect(() => {
     const handleSearchShortcut = (event) => {
@@ -259,9 +263,14 @@ function App() {
             {showSearch && (
               <div
                 className="search-control"
+                onFocusCapture={() => {
+                  window.clearTimeout(searchBlurTimeout.current);
+                  setSearchOpen(true);
+                }}
                 onBlur={(event) => {
                   if (!event.currentTarget.contains(event.relatedTarget)) {
-                    window.setTimeout(() => setSearchOpen(false), 100);
+                    window.clearTimeout(searchBlurTimeout.current);
+                    searchBlurTimeout.current = window.setTimeout(() => setSearchOpen(false), 100);
                   }
                 }}
               >

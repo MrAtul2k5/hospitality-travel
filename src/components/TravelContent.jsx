@@ -29,14 +29,14 @@ function TravelOverview({ destinations, onNotice }) {
   const featuredSacredPlace = destinations.find((destination) => destination.id === 'varanasi');
   const slides = [
     { eyebrow: 'A JOURNEY LIKE NO OTHER', title: 'A thousand stories. One unforgettable India.', description: 'Find your own way into the heart of it all, from palace cities to quiet backwaters.', image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=90', alt: 'The Taj Mahal reflected in the still water of its gardens', location: 'TAJ MAHAL · AGRA', action: 'Explore Agra', href: createRouteHash('travel', 'destination', 'agra') },
-    { eyebrow: '30+ TRADITIONS', title: 'Follow the festival calendar.', description: 'Colour, harvest, devotion and local life, told through the celebrations of India.', image: featuredFestival?.image, alt: featuredFestival?.imageAlt, location: 'HOLI · ACROSS INDIA', action: 'Discover festivals', href: createRouteHash('travel', 'festival', 'holi') },
+    { eyebrow: `${festivals.length} FESTIVAL & CULTURE GUIDES`, title: 'Follow the festival calendar.', description: 'Colour, harvest, devotion and local life, told through the celebrations of India.', image: featuredFestival?.image, alt: featuredFestival?.imageAlt, location: 'HOLI · ACROSS INDIA', action: 'Discover festivals', href: createRouteHash('travel', 'festival', 'holi') },
     { eyebrow: `${sacredPlaces.length} SACRED PLACES IN THIS GUIDE`, title: 'Follow India’s sacred routes.', description: 'Explore pilgrimage cities, temple towns and Himalayan shrines with useful regional context.', image: featuredSacredPlace?.image, alt: featuredSacredPlace?.imageAlt, imageCredit: featuredSacredPlace?.imageCredit, imageCreditUrl: featuredSacredPlace?.imageCreditUrl, location: 'VARANASI · UTTAR PRADESH', action: 'Explore sacred sites', href: createRouteHash('travel', 'sacred-sites') },
     { eyebrow: `${destinations.length} PLACES TO BEGIN`, title: 'Find your kind of India.', description: 'From Himalayan passes and heritage cities to palm-lined backwaters.', image: destinations.find((destination) => destination.id === 'kerala')?.image, alt: 'Lush green backwaters and palms in Kerala', location: 'KERALA · SOUTH INDIA', action: 'Explore Kerala', href: createRouteHash('travel', 'destination', 'kerala') },
     { eyebrow: 'TASTE THE REGION', title: 'Meet India at the table.', description: 'Small-group walks, home kitchens and market stories made for curious travellers.', image: featuredFood?.image, alt: 'A regional Indian meal served at a local table', location: 'JAIPUR · RAJASTHAN', action: 'Explore food stories', href: createRouteHash('travel', 'experience', featuredFood?.id) },
   ];
   const highlights = [
     { page: 'destinations', eyebrow: `${destinations.length} PLACES TO BEGIN`, title: 'Find your India', description: 'From Himalayan passes to palm-lined backwaters.', image: destinations[0]?.image },
-    { page: 'festivals', eyebrow: '30+ TRADITIONS', title: 'Follow the festival calendar', description: 'Colour, harvest, devotion and local life.', image: featuredFestival?.image },
+    { page: 'festivals', eyebrow: `${festivals.length} FESTIVAL & CULTURE GUIDES`, title: 'Follow the festival calendar', description: 'Colour, harvest, devotion and local life.', image: featuredFestival?.image },
     { page: 'food', eyebrow: 'TASTE THE REGION', title: 'Meet India at the table', description: 'Small-group walks, home kitchens and market stories.', image: featuredFood?.image },
   ];
 
@@ -88,7 +88,7 @@ function TravelOverview({ destinations, onNotice }) {
         <div>
           <p className="eyebrow">A CALENDAR FULL OF COLOR</p>
           <h2>Come for a festival.<br /><em>Stay for the feeling.</em></h2>
-          <p>Explore a year-round guide to Hindu festivals and celebrations from many Indian communities.</p>
+          <p>Explore a year-round guide to seasonal festivals and cultural gatherings from many Indian communities.</p>
           <a className="text-link" href={createRouteHash('travel', 'festivals')}>Explore the festival guide <span aria-hidden="true">↗</span></a>
         </div>
       </section>
@@ -110,7 +110,7 @@ function TravelOverview({ destinations, onNotice }) {
 
 function DestinationCard({ destination, index = 0, favorite, onToggleFavorite }) {
   return (
-    <article className="destination-card detailable-card" style={{ '--card-index': index }}>
+    <article className="destination-card detailable-card" style={{ '--card-index': Math.min(index, 10) }}>
       <a className="destination-image-link" href={createRouteHash('travel', 'destination', destination.id)} aria-label={`View ${destination.name} travel guide`}>
         <img src={destination.image} alt={destination.imageAlt || `${destination.name}, ${destination.region}`} loading="lazy" />
         <span className={`destination-tag ${destination.accent}`}>{destination.category}</span>
@@ -269,7 +269,7 @@ function DestinationDetail({ destination, onToggleFavorite, favorite }) {
 
 function FestivalCard({ festival, index }) {
   return (
-    <article className="festival-directory-card" style={{ '--card-index': index }}>
+    <article className="festival-directory-card" style={{ '--card-index': Math.min(index, 10) }}>
       <a className="festival-photo-link" href={createRouteHash('travel', 'festival', festival.id)} aria-label={`Read about ${festival.name}`}>
         <img src={festival.image} alt={festival.imageAlt} loading="lazy" />
         <span className="festival-photo-season">{festival.season}</span>
@@ -293,8 +293,8 @@ function FestivalDirectory({ search }) {
   );
   return (
     <div className="page-enter">
-      <PageHeading eyebrow="LUNAR CALENDARS · REGIONAL TRADITIONS" title="A year of Hindu festivals" description="Harvest, spring, temple traditions, family gatherings and the festival of lights—explore major celebrations across India's regions." />
-      <div className="festival-note-banner"><span aria-hidden="true">✳</span><p>Many Hindu festival dates follow lunar calendars and regional customs. Seasonal windows here are guides, not year-specific dates; confirm with local and official sources before planning.</p></div>
+      <PageHeading eyebrow="FAITHS · REGIONS · COMMUNITY CALENDARS" title="A year of festivals & culture" description="Explore seasonal celebrations, regional fairs and community traditions from across India." />
+      <div className="festival-note-banner"><span aria-hidden="true">✳</span><p>Festival dates and customs vary by community and calendar. Seasonal windows are approximate guides; confirm current dates and local visitor guidance before planning.</p></div>
       <div className="directory-summary"><strong>{visibleFestivals.length}</strong><span>festival guides</span><span className="directory-summary-divider" /><span>Plus celebrations from other Indian traditions</span></div>
       {visibleFestivals.length ? (
         <div className="festival-catalog-grid">
@@ -377,7 +377,7 @@ function FoodDirectory({ search, onNavigate }) {
       {visibleExperiences.length ? (
         <div className="experience-grid">
           {visibleExperiences.map((experience, index) => (
-            <a className="experience-card" href={createRouteHash('travel', 'experience', experience.id)} key={experience.id} style={{ '--card-index': index }}>
+            <a className="experience-card" href={createRouteHash('travel', 'experience', experience.id)} key={experience.id} style={{ '--card-index': Math.min(index, 10) }}>
               <div className="experience-image"><img src={experience.image} alt="" loading="lazy" /><span>{experience.tag} · {experience.time}</span></div>
               <div className="experience-copy"><p className="eyebrow">{experience.place}</p><h3>{experience.title}</h3><p>{experience.description}</p><span className="card-more-link">Explore this experience <span aria-hidden="true">→</span></span></div>
             </a>

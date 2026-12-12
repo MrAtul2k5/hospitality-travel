@@ -348,6 +348,9 @@ button { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+button:not(:disabled), a[href], [role="button"] { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled):active, a[href]:active, [role="button"]:active { filter: brightness(.94); transform: scale(.985); }
+
 /* Workspace switcher */
 :focus-visible { outline: 3px solid #8694a9; outline-offset: 3px; }
 .mode-switch {

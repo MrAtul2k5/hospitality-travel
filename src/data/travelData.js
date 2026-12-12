@@ -1,4 +1,11 @@
-export const destinations = [
+import {
+  additionalDestinations,
+  additionalFestivals,
+  additionalFoodExperiences,
+  additionalHotels,
+} from './expandedTravelData.js';
+
+const baseDestinations = [
   {
     id: 'jaipur',
     name: 'Jaipur',
@@ -439,7 +446,9 @@ export const destinations = [
   },
 ];
 
-export const hotels = [
+export const destinations = [...baseDestinations, ...additionalDestinations];
+
+const baseHotels = [
   {
     id: 'haveli',
     name: 'The Johri',
@@ -622,6 +631,8 @@ export const hotels = [
   },
 ];
 
+export const hotels = [...baseHotels, ...additionalHotels];
+
 const festivalRecords = [
   { id: 'makar-sankranti', name: 'Makar Sankranti', season: 'January', region: 'Across India', tradition: 'Harvest and the sun’s northward journey' },
   { id: 'pongal', name: 'Pongal', season: 'January', region: 'Tamil Nadu', tradition: 'A four-day Tamil harvest celebration' },
@@ -653,6 +664,7 @@ const festivalRecords = [
   { id: 'tulsi-vivah', name: 'Tulsi Vivah', season: 'November', region: 'Across India', tradition: 'A ceremonial wedding marking the start of the wedding season' },
   { id: 'karthigai-deepam', name: 'Karthigai Deepam', season: 'November–December', region: 'Tamil Nadu', tradition: 'Homes and temple towns glowing with oil lamps' },
   { id: 'vaikunta-ekadashi', name: 'Vaikunta Ekadashi', season: 'December–January', region: 'South India', tradition: 'A major Vishnu observance and temple day' },
+  ...additionalFestivals,
 ];
 
 const festivalImageGallery = [
@@ -713,7 +725,7 @@ export const otherCelebrations = [
   { name: 'Thrissur Pooram', region: 'Kerala', season: 'April–May' },
 ];
 
-export const foodExperiences = [
+const baseFoodExperiences = [
   {
     id: 'jaipur-thali',
     title: 'A thali worth travelling for',
@@ -895,6 +907,8 @@ export const foodExperiences = [
     includes: ['Market walk', 'Tastings', 'Local host'],
   },
 ];
+
+export const foodExperiences = [...baseFoodExperiences, ...additionalFoodExperiences];
 
 export const healthcareFacilities = [
   { id: 'aiims-delhi', name: 'All India Institute of Medical Sciences (AIIMS)', city: 'New Delhi', region: 'Delhi', type: 'Public teaching hospital', website: 'https://www.aiims.edu/' },
