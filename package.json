@@ -1,5 +1,5 @@
 {
-  "name": "codespaces-react",
+  "name": "hospitality-travel-management-system",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,6 +16,7 @@
     "@adobe/css-tools": "^4.3.1"
   },
   "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
     "start": "BROWSER=none WDS_SOCKET_PORT=0 vite --port 3000",
     "build": "vite build",
     "preview": "vite preview",

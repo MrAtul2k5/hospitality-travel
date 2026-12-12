@@ -1,70 +1,65 @@
-# GitHub Codespaces ♥️ React
+# Hospitality & Travel Management System
 
-Welcome to your shiny new Codespace running React! We've got everything fired up and running for you to explore React.
+Saffron & Sage is a responsive India travel and hospitality discovery experience. Travel and Hospitality are separate workspaces, each with its own addressable module pages and detail pages. Use the **Switch to Hospitality / Switch to Travel** button to move between planning an India journey and arranging the stay. Browser back and forward navigation follow the current page.
 
-You've got a blank canvas to work on from a git perspective as well. There's a single initial commit with the what you're seeing right now - where you go from here is up to you!
+## Travel workspace
 
-Everything you do here is contained within this one codespace. There is no repository on GitHub yet. If and when you’re ready you can click "Publish Branch" and we’ll create your repository and push up your project. If you were just exploring then and have no further need for this code then you can simply delete your codespace and it's gone forever.
+- Browse individual destination profiles, a festival-image catalog with dedicated festival guides, food-experience pages, transport advice, and practical visitor guidance.
+- Explore a separate, region- and tradition-filtered guide to prominent Hindu pilgrimage sites, temple cities and sacred landscapes.
+- Browse regional food tours and specialities across North, South, East, West and Central India; filter by region and experience type.
+- Find example hospitals by city, read emergency-care guidance and open each facility's official website.
+- Explore a broad calendar of major Hindu festivals and other Indian cultural celebrations. Seasonal windows are indicative; many dates vary by lunar calendar and region.
+- Search destinations, sacred sites, festivals, regional food, example hospitals and stays from any page; filter by category, open matching guides and use arrow keys to navigate suggestions.
+- Explore the rotating, keyboard-accessible image stories, pause them by hovering or focusing, and open a full guide from each featured image.
+- Save favorite destinations and use the INR currency converter.
 
-This project was bootstrapped for you with [Vite](https://vitejs.dev/).
+## Hospitality workspace
 
-## Available Scripts
+- Open individual hospitality modules for properties, guest services, requests, and dining/wellness.
+- Filter a sample property collection by destination and stay type, and sort by rating or price.
+- Compare property descriptions, guest ratings, indicative rates, amenities, and languages.
+- Prepare an unconfirmed stay request with guest contact details, dates, and notes.
+- Prepare local guest-service requests for transfers, dining, wellness, housekeeping, accessibility, and concierge assistance.
 
-In the project directory, you can run:
+## Account preview
 
-### `npm start`
+Sign-in and sign-up pages are available from the top navigation. They provide frontend form validation and a local demo welcome flow only; there is no secure identity provider, account database, or password handling service connected.
 
-We've already run this for you in the `Codespaces: server` terminal window below. If you need to stop the server for any reason you can just run `npm start` again to bring it back online.
+## Important preview limitations
 
-Runs the app in the development mode.\
-Open [http://localhost:3000/](http://localhost:3000/) in the built-in Simple Browser (`Cmd/Ctrl + Shift + P > Simple Browser: Show`) to view your running application.
+The project is a frontend prototype. It does not connect to hotel inventory, reservation/payment providers, identity systems, or live exchange-rate services. Requests remain in app memory for the current visit and are not sent to properties. The example property and hospital catalogs are not complete directories; verify current services and locations with official providers. Sacred-site and festival coverage is curated, not exhaustive; confirm access, dates, permits and local guidance before travelling. Currency rates are illustrative. Photography is loaded from Unsplash.
 
-The page will reload automatically when you make changes.\
-You may also see any lint errors in the console.
+## Project structure
 
-### `npm test`
+```text
+src/
+  components/
+    AuthPage.jsx
+    CurrencyConverter.jsx
+    HospitalityContent.jsx
+    ImageCarousel.jsx
+    Sidebar.jsx
+    TravelContent.jsx
+  data/
+    travelData.js
+  App.jsx
+  App.css
+  App.test.jsx
+  index.css
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run locally
 
-### `npm run build`
+```bash
+npm install
+npm run dev
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Vite serves the app at [http://localhost:3000](http://localhost:3000). `npm start` remains available as an alias for the existing start command.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Validate
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-## Learn More
-
-You can learn more in the [Vite documentation](https://vitejs.dev/guide/).
-
-To learn Vitest, a Vite-native testing framework, go to [Vitest documentation](https://vitest.dev/guide/)
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://sambitsahoo.com/blog/vite-code-splitting-that-works.html](https://sambitsahoo.com/blog/vite-code-splitting-that-works.html)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://github.com/btd/rollup-plugin-visualizer#rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualizer#rollup-plugin-visualizer)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://dev.to/hamdankhan364/simplifying-progressive-web-app-pwa-development-with-vite-a-beginners-guide-38cf](https://dev.to/hamdankhan364/simplifying-progressive-web-app-pwa-development-with-vite-a-beginners-guide-38cf)
-
-### Advanced Configuration
-
-This section has moved here: [https://vitejs.dev/guide/build.html#advanced-base-options](https://vitejs.dev/guide/build.html#advanced-base-options)
-
-### Deployment
-
-This section has moved here: [https://vitejs.dev/guide/build.html](https://vitejs.dev/guide/build.html)
-
-### Troubleshooting
-
-This section has moved here: [https://vitejs.dev/guide/troubleshooting.html](https://vitejs.dev/guide/troubleshooting.html)
+```bash
+npm test -- --run
+npm run build
+```
